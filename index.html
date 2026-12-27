@@ -337,6 +337,8 @@ vb.hidden=false;var emb=window.top!==window.self;
 function noVR(){vb.disabled=true;vb.textContent=emb?'VR blocked here: open the page directly':'VR not supported here'}
 if(navigator.xr)navigator.xr.isSessionSupported('immersive-vr').then(function(s){if(!s)noVR()}).catch(noVR);else noVR();
 vb.onclick=function(){audio();R.xr.setFramebufferScaleFactor(.85);navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']}).then(function(s){R.xr.setSession(s).then(function(){if(R.xr.setFoveation)R.xr.setFoveation(1)});s.addEventListener('end',function(){py=0;DROP=0;turn=0;rig.rotation.y=0})}).catch(function(){})};
+/* installed Quest app: go straight into VR (the button still works if this is refused) */
+if(navigator.xr&&matchMedia('(display-mode: standalone)').matches)navigator.xr.isSessionSupported('immersive-vr').then(function(ok){if(ok)vb.onclick()}).catch(function(){});
 /* safety barrier: force fields across the bridge doors. The monster can never enter the bridge or capsule bay */
 var bm=new THREE.MeshBasicMaterial({color:0x5fe3ff,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false});
 [[66,1.6,12,6,0],[57,1.6,4.5,3,PI/2]].forEach(function(b){var q=new THREE.Mesh(new THREE.PlaneGeometry(b[3],3.2),bm);q.position.set(b[0],b[1],b[2]);q.rotation.y=b[4];S.add(q)});
